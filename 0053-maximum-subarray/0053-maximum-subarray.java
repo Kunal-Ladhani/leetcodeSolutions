@@ -1,25 +1,43 @@
 class Solution {
-    public int maxSubArray(int[] nums) {
-        // corner cases
-        if (nums == null || nums.length == 0)
-            return 0;
-        if (nums.length == 1) {
-            return nums[0];
+    private static int findSumBetween(int[] nums, int n, int i, int j) {
+        int sum = 0;
+        for (int p=i; p<=j; p++) {
+            sum += nums[p];
+        }
+        return sum;
+    }
+
+    private static int naive(int[] nums) {
+        int n = nums.length, max = Integer.MIN_VALUE;
+        for(int i=0; i<n; i++) {
+            for (int j=i; j<n; j++) {
+                int sum = findSumBetween(nums, n, i, j);
+                max = Math.max(max, sum);
+            }
+        }        
+        return max;
+    }
+
+    private static int optimized(int[] nums) {
+        int n = nums.length;
+        if (n == 1) return nums[0]; // edge case of 1 ele only
+
+        int maxSum = Integer.MIN_VALUE;
+        int runningSum = 0;
+        int curr = 0;
+        while (curr < n) {
+            runningSum += nums[curr];
+            if (runningSum >= maxSum)
+                maxSum = runningSum;
+            if (runningSum <= 0)
+                runningSum = 0;
+            curr++;
         }
 
-        int n = nums.length;
-        int maxSubArraySum = Integer.MIN_VALUE, runningSum = 0;
-        for (int i=0; i<n; ++i) {
-            runningSum += nums[i];
-            if (runningSum > maxSubArraySum) {
-                maxSubArraySum = runningSum;
-            }
-            if (runningSum < 0) {
-                runningSum = 0;
-            }
-            // runningSum = Math.max(runningSum + nums[i], nums[i]);
-            // maxSubArraySum = Math.max(maxSubArraySum, runningSum);
-        }
-        return maxSubArraySum;
+        return maxSum;
+    }
+
+    public int maxSubArray(int[] nums) {
+        return optimized(nums);
     }
 }
