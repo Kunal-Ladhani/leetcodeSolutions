@@ -1,35 +1,23 @@
 class Solution {
-    public int[] twoSum(int[] arr, int x) {
-        int[] ans = new int[2];
-        int n = arr.length;
-        Map<Integer,Integer> hm = new HashMap<>(n);
-        hm.put(arr[0],0);
-        
-        for(int i=1; i<n; i++) {
-            if(hm.containsKey(x-arr[i]) == true) {
-                ans[0] = hm.get(x-arr[i]);
-                ans[1] = i;
-                break;
+    public int[] twoSum(int[] nums, int target) {
+        // not necessarily sorted so we cant use the 2ptr approach
+        // we will have to use the x and xComp approach
+
+        // we need to return the index not the no itself
+        // so we should keep track of the no and its idx too!
+        // so we will use a HM
+        // k == ele, v == idx
+
+        int n = nums.length;
+        Map<Integer,Integer> map = new HashMap<>();
+        for (int i=0; i<n; ++i) {
+            int comp = target - nums[i];
+            if (map.containsKey(comp)) {
+                return new int[]{i, map.get(comp)};
             } else {
-                hm.put(arr[i],i);
+                map.put(nums[i], i);
             }
         }
-        
-        return ans;
-    }
-    
-    private int[] nSquareSol(int[] nums, int target) {
-        int[] ans = new int[2];
-        int n = nums.length;    
-        for(int i=0; i<n; i++) {
-            for(int j=i+1; j<n; j++) {
-                if(nums[i] + nums[j] == target) {
-                    ans[0] = i;
-                    ans[1] = j;
-                    break;
-                }
-            }
-        }
-        return ans;
+        return new int[2];
     }
 }
